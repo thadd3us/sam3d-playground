@@ -1,0 +1,21 @@
+[project]
+name = "sam3d-app"
+version = "0.1.0"
+description = "Webcam → SAM 3 segmentation prototype (Tauri+Vue + Python sidecar)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=12.2.0",
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "sam3",
+    "einops>=0.8.2",
+    "matplotlib>=3.10.9",
+    "pycocotools>=2.0.11",
+    "psutil>=7.2.2",
+    "fastapi>=0.136.1",
+    "uvicorn>=0.46.0",
+]
+
+[tool.uv.sources]
+sam3 = { path = "./sam3-repo", editable = true }

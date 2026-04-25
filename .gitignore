@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+wheels/
+
+# Node / Electron / Vite
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+
+# Tauri / Rust
+target/
+Cargo.lock.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Local secrets (never commit; the script reads HF token from ~/.config/sam3-token)
+*.env
+.env*
+secrets/

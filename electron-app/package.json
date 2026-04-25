@@ -1,0 +1,50 @@
+{
+  "name": "sam3-electron",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "package": "electron-vite build && electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.thad.sam3",
+    "productName": "SAM 3 Webcam",
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../sidecar.py",
+        "to": "sidecar.py"
+      },
+      {
+        "from": "../sam3-repo",
+        "to": "sam3-repo"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "extendInfo": {
+        "NSCameraUsageDescription": "SAM 3 segments objects in webcam frames captured by this app.",
+        "NSMicrophoneUsageDescription": "Required for camera permission to be exposed via WebRTC."
+      }
+    }
+  },
+  "dependencies": {
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.6",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10",
+    "vue-tsc": "^3.2.7"
+  }
+}
